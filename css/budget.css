@@ -1,0 +1,36 @@
+.page-head-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+.budget-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+.budget-total-row {
+  margin-bottom: var(--space-6);
+}
+.stat-box-total {
+  background-color: var(--color-teal);
+  border-color: var(--color-teal);
+}
+.stat-box-total .stat-label { color: rgba(255,255,255,0.7); }
+.stat-box-total .stat-value { color: var(--color-white); }
+.chart-heading {
+  margin-bottom: var(--space-4);
+}
+#budget-activities-display {
+  background-color: var(--color-paper-alt);
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  cursor: not-allowed;
+}
+
+.activities-list { display:flex;flex-direction:column;gap:8px;margin-top:8px }
+.activity-row{display:flex;align-items:center;justify-content:space-between;padding:8px;background:var(--color-paper);border:1px solid var(--color-border);border-radius:6px}
+.activity-meta{font-size:0.95rem}
+.activity-actions{display:flex;gap:8px;align-items:center}
+.activity-cost{width:100px;padding:6px;border:1px solid var(--color-border);border-radius:6px}
+.btn-small{padding:6px 8px;font-size:0.85rem;border-radius:6px}
+.btn-danger{background:var(--color-danger);color:#fff;border:none}

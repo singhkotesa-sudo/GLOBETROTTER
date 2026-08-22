@@ -1,0 +1,2 @@
+export function notFound(req,res){res.status(404).json({success:false,message:'Route not found'});}
+export function errorHandler(err,req,res,next){if(err?.name==='ValidationError')return res.status(422).json({success:false,message:'Invalid request data'});if(err?.code===11000)return res.status(409).json({success:false,message:'That value is already in use'});console.error(err.message);res.status(err.status||500).json({success:false,message:err.status?err.message:'Unable to complete this request'});}

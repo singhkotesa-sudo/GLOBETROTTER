@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import auth from '../middleware/auth.js';
+import * as controller from '../controllers/tripController.js';
+const router = Router();
+router.use(auth);
+router.get('/stats', controller.stats);
+router.route('/').get(controller.list).post(controller.create);
+router.route('/:id').get(controller.get).patch(controller.update).put(controller.update).delete(controller.remove);
+router.post('/:id/stops', controller.addStop);
+router.route('/:id/stops/:stopId').patch(controller.updateStop).put(controller.updateStop).delete(controller.deleteStop);
+router.post('/:id/stops/:stopId/activities', controller.addActivity);
+router.route('/:id/stops/:stopId/activities/:activityId').patch(controller.updateActivity).put(controller.updateActivity).delete(controller.deleteActivity);
+export default router;

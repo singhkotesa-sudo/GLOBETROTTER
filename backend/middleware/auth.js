@@ -1,0 +1,2 @@
+import jwt from 'jsonwebtoken'; import User from '../models/User.js';
+export default async function(req,res,next){try{const h=req.headers.authorization||''; const tok=h.startsWith('Bearer ')?h.slice(7):null; if(!tok)return res.status(401).json({success:false,message:'Not authorized'}); const p=jwt.verify(tok,process.env.JWT_SECRET); const u=await User.findById(p.id); if(!u)return res.status(401).json({success:false,message:'Not authorized'}); req.user=u; next();}catch(e){res.status(401).json({success:false,message:'Invalid or expired token'});}}

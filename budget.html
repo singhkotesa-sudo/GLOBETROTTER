@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Budget · Globetrotter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/budget.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="budget" data-auth="required">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+
+      <div class="page-head">
+        <div>
+          <span class="page-eyebrow">Trip Budget</span>
+          <h1 id="trip-title">Loading trip&hellip;</h1>
+          <p class="text-muted" id="trip-subtitle"></p>
+        </div>
+        <div class="page-head-actions">
+          <a href="#" class="btn btn-outline" id="view-itinerary-link">View Itinerary</a>
+        </div>
+      </div>
+
+      <div class="budget-layout">
+        <section class="panel">
+          <h3>Cost breakdown</h3>
+          <p class="field-hint">Activities cost is calculated automatically from your itinerary. Edit the other categories below.</p>
+
+          <form id="budget-form" novalidate>
+            <div class="field" id="field-transport">
+              <label for="budget-transport">Transport (flights, trains, transit)</label>
+              <input type="number" id="budget-transport" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field" id="field-stay">
+              <label for="budget-stay">Stay (hotels, rentals)</label>
+              <input type="number" id="budget-stay" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field" id="field-food">
+              <label for="budget-food">Food &amp; drink</label>
+              <input type="number" id="budget-food" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field" id="field-other">
+              <label for="budget-other">Other / miscellaneous</label>
+              <input type="number" id="budget-other" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field">
+              <label for="budget-activities-display">Activities (from itinerary)</label>
+              <input type="text" id="budget-activities-display" readonly>
+            </div>
+            <div class="field">
+              <label>Activities breakdown</label>
+              <div id="activities-list" class="activities-list">
+                <p class="muted">Loading activities&hellip;</p>
+              </div>
+            </div>
+            <div class="field">
+              <button type="button" class="btn btn-outline" id="export-budget-csv">Export budget CSV</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Budget</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h3>Summary</h3>
+          <div class="stat-row budget-total-row">
+            <div class="stat-box stat-box-total">
+              <div class="stat-label">Total Trip Cost</div>
+              <div class="stat-value" id="total-cost-display">$0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Per Day</div>
+              <div class="stat-value" id="per-day-display">$0.00</div>
+            </div>
+          </div>
+
+          <h4 class="chart-heading">By category</h4>
+          <div id="budget-bars"></div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/budget.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Globetrotter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard" data-auth="required">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+
+      <div class="page-head">
+        <div>
+          <span class="page-eyebrow">Dashboard</span>
+          <h1 id="welcome-heading">Welcome back</h1>
+          <p id="welcome-sub" class="text-muted">Here's where your travel plans stand.</p>
+        </div>
+        <a href="create-trip.html" class="btn btn-primary">+ Plan New Trip</a>
+      </div>
+
+      <section class="stat-row" id="stat-row" aria-label="Trip statistics"></section>
+
+      <section class="dash-section">
+        <div class="section-head">
+          <h2>Recent trips</h2>
+          <a href="my-trips.html" class="btn btn-ghost btn-sm">View all trips &rarr;</a>
+        </div>
+        <div class="trip-grid" id="recent-trips-grid"></div>
+        <div class="empty-state" id="dash-empty" hidden>
+          <div class="empty-icon">🧭</div>
+          <h3>No trips yet</h3>
+          <p>Plan your first trip to see it appear here on your dashboard.</p>
+          <a href="create-trip.html" class="btn btn-accent">+ Plan New Trip</a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/trip-card.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

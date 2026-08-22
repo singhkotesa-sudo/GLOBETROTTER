@@ -1,0 +1,46 @@
+/* ============================================
+   GLOBETROTTER — DESIGN TOKENS
+   Theme: boarding-pass / travel-desk
+   ============================================ */
+:root {
+  /* ---- Color: warm passport paper + deep harbor teal + compass gold ---- */
+  --color-paper:        #F7F2E7;   /* base background, aged paper */
+  --color-paper-alt:    #EFE7D6;   /* slightly deeper paper for panels */
+  --color-ink:          #1C2321;   /* near-black text, warm */
+  --color-ink-soft:     #4A524D;   /* secondary text */
+  --color-teal:         #0F3D42;   /* deep harbor teal - primary */
+  --color-teal-light:   #4C8C8B;   /* sky/teal accent */
+  --color-gold:         #D9A441;   /* compass gold - accent */
+  --color-coral:        #E4572E;   /* stamp coral - danger/highlight */
+  --color-line:         #D8CBAE;   /* hairline / perforation color */
+  --color-white:        #FFFDF8;
+
+  --color-success:      #2E7D4F;
+  --color-danger:       #C4432B;
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body:    'Inter', 'Segoe UI', sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---- Radius / shadow ---- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 4px 16px rgba(15, 61, 66, 0.10), 0 1px 3px rgba(15, 61, 66, 0.08);
+  --shadow-pop:  0 12px 32px rgba(15, 61, 66, 0.18);
+
+  /* ---- Layout ---- */
+  --max-width: 1180px;
+  --header-height: 72px;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In · Globetrotter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login" data-auth="open">
+
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <div class="auth-logo">
+        <span class="brand-mark">GT</span>
+        <span>Globetrotter</span>
+      </div>
+      <p class="auth-quote">"Every itinerary starts with a single stamp in the passport."</p>
+      <span class="auth-stamp">Boarding · Planning · Budgeting</span>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-form-wrap">
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Log in to keep building your next trip.</p>
+
+        <div class="banner banner-error" id="login-error"></div>
+
+        <form id="login-form" novalidate>
+          <div class="field" id="field-email">
+            <label for="login-email">Email address</label>
+            <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <div class="field-error">Enter a valid email address.</div>
+          </div>
+
+          <div class="field" id="field-password">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <div class="field-error">Password is required.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Log in</button>
+        </form>
+
+        <div class="demo-note">
+          New here? Create an account in seconds — your trips and itinerary data are saved through the live backend.
+        </div>
+
+        <p class="auth-switch">Don't have an account? <a href="signup.html">Sign up</a></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

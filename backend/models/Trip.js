@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+const Activity=new mongoose.Schema({day:String,time:{type:String,default:''},name:{type:String,required:true,trim:true},category:{type:String,default:'General'},cost:{type:Number,default:0,min:0},notes:{type:String,default:''}},{_id:true,id:false});
+const Stop=new mongoose.Schema({city:{type:String,required:true,trim:true},country:{type:String,default:'',trim:true},startDate:String,endDate:String,activities:{type:[Activity],default:[]}},{_id:true,id:false});
+const schema=new mongoose.Schema({userId:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},name:{type:String,required:true,trim:true},startDate:{type:String,required:true},endDate:{type:String,required:true},description:{type:String,default:''},coverIndex:{type:Number,default:0},budget:{transport:{type:Number,default:0,min:0},stay:{type:Number,default:0,min:0},food:{type:Number,default:0,min:0},other:{type:Number,default:0,min:0}},stops:{type:[Stop],default:[]}},{timestamps:true,versionKey:false});
+export default mongoose.model('Trip',schema);

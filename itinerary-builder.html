@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Itinerary Builder · Globetrotter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/itinerary.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="itinerary-builder" data-auth="required">
+
+  <header class="site-header" id="site-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+
+      <div class="page-head">
+        <div>
+          <span class="page-eyebrow">Itinerary Builder</span>
+          <h1 id="trip-title">Loading trip&hellip;</h1>
+          <p class="text-muted" id="trip-subtitle"></p>
+        </div>
+        <div class="page-head-actions">
+          <a href="#" class="btn btn-outline" id="view-itinerary-link">View Itinerary</a>
+          <a href="#" class="btn btn-outline" id="view-budget-link">Trip Budget</a>
+        </div>
+      </div>
+
+      <div class="builder-layout">
+        <section class="panel">
+          <h3 id="stop-form-title">Add a city / stop</h3>
+          <p class="field-hint">Stops must fall within the trip's overall date range.</p>
+          <div class="banner banner-error" id="stop-error"></div>
+          <form id="stop-form" novalidate>
+            <div class="field" id="field-city">
+              <label for="stop-city">City</label>
+              <input type="text" id="stop-city" placeholder="e.g. Kyoto" required>
+              <div class="field-error">Enter a city name.</div>
+            </div>
+            <div class="field" id="field-country">
+              <label for="stop-country">Country <span class="text-muted">(optional)</span></label>
+              <input type="text" id="stop-country" placeholder="e.g. Japan">
+            </div>
+            <div class="field-row">
+              <div class="field" id="field-stop-start">
+                <label for="stop-start">Arrival date</label>
+                <input type="date" id="stop-start" required>
+                <div class="field-error">Choose an arrival date within the trip range.</div>
+              </div>
+              <div class="field" id="field-stop-end">
+                <label for="stop-end">Departure date</label>
+                <input type="date" id="stop-end" required>
+                <div class="field-error">Departure must be on/after arrival and within the trip range.</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-block" id="stop-cancel-edit" hidden>Cancel edit</button>
+            <button type="submit" class="btn btn-primary btn-block" id="stop-submit">Add Stop</button>
+          </form>
+        </section>
+
+        <section class="stops-column">
+          <h3>Stops &amp; activities</h3>
+          <div id="stops-list" class="stops-list"></div>
+          <div class="empty-state" id="stops-empty" hidden>
+            <div class="empty-icon">🗺️</div>
+            <h3>No stops added yet</h3>
+            <p>Use the form to add the first city on this trip.</p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Add activity modal -->
+  <div class="modal-overlay" id="activity-modal">
+    <div class="modal modal-wide">
+      <h3 id="activity-modal-title">Add activity</h3>
+      <p class="text-muted" id="activity-modal-stop-label"></p>
+      <div class="banner banner-error" id="activity-error"></div>
+      <form id="activity-form" novalidate>
+        <input type="hidden" id="activity-stop-id">
+        <input type="hidden" id="activity-id">
+        <div class="field" id="field-activity-name">
+          <label for="activity-name">Activity name</label>
+          <input type="text" id="activity-name" placeholder="e.g. Fushimi Inari hike" required>
+          <div class="field-error">Enter an activity name.</div>
+        </div>
+        <div class="field-row">
+          <div class="field" id="field-activity-day">
+            <label for="activity-day">Day</label>
+            <select id="activity-day" required></select>
+            <div class="field-error">Choose a day.</div>
+          </div>
+          <div class="field">
+            <label for="activity-time">Time <span class="text-muted">(optional)</span></label>
+            <input type="time" id="activity-time">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="activity-category">Category</label>
+            <select id="activity-category">
+              <option value="Sightseeing">Sightseeing</option>
+              <option value="Food">Food &amp; Drink</option>
+              <option value="Transport">Transport</option>
+              <option value="Lodging">Lodging</option>
+              <option value="Adventure">Adventure</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div class="field" id="field-activity-cost">
+            <label for="activity-cost">Estimated cost (USD)</label>
+            <input type="number" id="activity-cost" min="0" step="0.01" placeholder="0.00">
+            <div class="field-error">Cost cannot be negative.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="activity-notes">Notes <span class="text-muted">(optional)</span></label>
+          <textarea id="activity-notes" placeholder="Booking reference, tips, reminders..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="activity-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="activity-submit">Add Activity</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/itinerary-builder.js"></script>
+</body>
+</html>
